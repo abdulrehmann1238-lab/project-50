@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,300&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --background: #0B0B0B;
+  --foreground: #F5F5F3;
+  
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', sans-serif;
+  
+  --color-dark: #0B0B0B;
+  --color-graphite: #1C1C1C;
+  --color-charcoal: #2A2A2A;
+  --color-stone: #8A8A8A;
+  --color-warm-white: #F5F5F3;
+  --color-accent-green: #3E4E3A;
+  --color-accent-red: #5A2A2A;
+  --color-accent-green-light: #52664D;
+  --color-accent-red-light: #7E3E3E;
+  
+  --cursor-size: 8px;
+}
+
+@theme {
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  
+  --color-bg-dark: var(--color-dark);
+  --color-graphite: var(--color-graphite);
+  --color-charcoal: var(--color-charcoal);
+  --color-stone: var(--color-stone);
+  --color-warm-white: var(--color-warm-white);
+  --color-accent-green: var(--color-accent-green);
+  --color-accent-red: var(--color-accent-red);
+  --color-accent-green-light: var(--color-accent-green-light);
+  --color-accent-red-light: var(--color-accent-red-light);
+}
+
+/* Custom Reset and Scroll */
+html {
+  background-color: var(--background);
+  color: var(--foreground);
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-charcoal);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-stone);
+}
+
+/* Custom Cursor class applied to body */
+.custom-cursor-active,
+.custom-cursor-active a,
+.custom-cursor-active button,
+.custom-cursor-active select,
+.custom-cursor-active input,
+.custom-cursor-active textarea,
+.custom-cursor-active [role="button"] {
+  cursor: none !important;
+}
+
+/* Magnetic Link and Luxury Buttons styling */
+.btn-premium {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 2rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: 1px solid rgba(245, 245, 243, 0.2);
+  background: transparent;
+  color: var(--color-warm-white);
+  transition: border-color 0.4s ease;
+}
+
+.btn-premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-warm-white);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+  z-index: -1;
+}
+
+.btn-premium:hover {
+  color: var(--color-dark);
+  border-color: var(--color-warm-white);
+}
+
+.btn-premium:hover::before {
+  transform: scaleY(1);
+  transform-origin: top;
+}
+
+/* Magnetic border effect */
+.btn-premium-accent {
+  border-color: var(--color-accent-green);
+  color: var(--color-warm-white);
+}
+
+.btn-premium-accent::before {
+  background: var(--color-accent-green);
+}
+
+.btn-premium-accent:hover {
+  border-color: var(--color-accent-green-light);
+}
+
+/* Custom Swiper pagination styles */
+.swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.2) !important;
+  opacity: 1 !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: var(--color-warm-white) !important;
+}
+
+/* Lenis smooth scroll adjustments */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
